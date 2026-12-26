@@ -372,6 +372,155 @@
     to { opacity: 1; transform: translateY(0); }
   }
   .day-card.animating { animation: cardIn 0.35s ease forwards; }
+
+  /* ══════════════════════════════════════════════
+     DESIGN POLISH – jen vizuální vrstva (CSS)
+     kontrast, hierarchie, mobilní hlavička, fokus
+     ══════════════════════════════════════════════ */
+  :root {
+    --amber: #b4652a;          /* tmavší: bílý text tlačítka i odznaky čitelnější */
+    --amber-light: #f0b27a;    /* světlejší na tmavě zelené hlavičce */
+    --text-muted: #6b5b4b;     /* vyšší kontrast na krémovém pozadí */
+    --shadow: 0 6px 28px rgba(45,74,62,0.12);
+    --radius: 20px;
+  }
+  body {
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background:
+      radial-gradient(ellipse 80% 42% at 0% 0%, rgba(232,240,236,0.85), transparent 60%),
+      radial-gradient(ellipse 70% 40% at 100% 8%, rgba(253,240,227,0.9), transparent 60%),
+      var(--cream);
+  }
+  ::selection { background: rgba(200,119,58,0.28); }
+
+  /* Hlavička */
+  .header {
+    background:
+      radial-gradient(ellipse 60% 90% at 88% 0%, rgba(240,178,122,0.22), transparent 60%),
+      linear-gradient(150deg, #35584a 0%, var(--forest) 55%, #233b31 100%);
+  }
+  .header-inner { max-width: 920px; padding: 40px 28px 0; gap: 28px; }
+  .header-text { padding-bottom: 34px; }
+  .header-eyebrow { font-size: 12.5px; letter-spacing: 2.6px; margin-bottom: 10px; }
+  .header-title { font-size: clamp(2.4rem, 5.5vw, 3.4rem); line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .header-subtitle { color: rgba(255,255,255,0.84); font-size: 16px; }
+  .header-dog { width: 176px; }
+  .header-dog img {
+    width: 176px; height: 216px;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+  }
+  .header-wave { height: 36px; }
+
+  .main { max-width: 920px; padding: 28px 20px 72px; }
+
+  /* Generování jako jemný panel */
+  .gen-row {
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(45,74,62,0.09);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    margin-bottom: 34px;
+  }
+  .btn-generate {
+    background: linear-gradient(135deg, #c97a3e, var(--amber));
+    min-height: 52px;
+    padding: 14px 30px;
+    font-size: 15.5px;
+  }
+  .btn-generate:hover { background: linear-gradient(135deg, #b96f34, #a55a22); }
+  .gen-hint { font-size: 13.5px; }
+
+  /* Sekce a karty */
+  .section-label { font-size: 1.45rem; margin-bottom: 16px; gap: 12px; }
+  .section-label::after {
+    height: 3px;
+    background: linear-gradient(to right, rgba(180,101,42,0.45), var(--forest-pale), transparent);
+  }
+  .week-grid, .weekend-grid { gap: 18px; margin-bottom: 34px; }
+  .day-card, .weekend-card {
+    padding: 22px 22px 18px;
+    border: 1px solid rgba(45,74,62,0.09);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .weekend-card { border: 1.5px dashed #c4bbae; }
+  .day-card:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(45,74,62,0.16); }
+  .day-card.physical::before, .day-card.mental::before { height: 4px; }
+  .day-name { font-size: 12px; letter-spacing: 2.4px; margin-bottom: 8px; }
+  .activity-type-badge { font-size: 12px; padding: 4px 10px; margin-bottom: 10px; }
+  .badge-physical { background: #fbe3c8; color: #92500f; }
+  .activity-name { font-size: 1.25rem; margin-bottom: 8px; }
+  .activity-benefit { font-size: 13.5px; line-height: 1.6; margin-bottom: 14px; }
+
+  /* Ovládací prvky: větší cíle, 16px proti iOS zoomu, viditelný fokus */
+  .activity-select, .weekend-input {
+    font-size: 16px;
+    border-radius: 12px;
+    border-color: #d8d0c4;
+    background: #fffdf9;
+  }
+  .activity-select { min-height: 48px; padding: 11px 38px 11px 14px; }
+  .weekend-input { padding: 12px 14px; line-height: 1.55; min-height: 68px; }
+  .weekend-input::placeholder { color: #8a7d6e; }
+  .activity-select:focus, .weekend-input:focus {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(180,101,42,0.18);
+  }
+  .weekend-label { font-size: 13px; margin-bottom: 8px; }
+  .stars-row { gap: 4px; }
+  .stars-label { font-size: 13px; margin-right: 4px; }
+  .star-btn { min-width: 36px; min-height: 36px; font-size: 22px; border-radius: 9px; color: #cfc6b8; }
+  .star-btn.filled { color: #e8930c; }
+  .howto-toggle { font-size: 13px; min-height: 36px; padding: 6px 2px 10px; }
+  .howto-box {
+    border-left-width: 4px;
+    border-radius: 0 12px 12px 0;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .legend { padding: 20px 22px; gap: 14px 28px; font-size: 13.5px; border: 1px solid rgba(45,74,62,0.09); }
+  .legend-dot { width: 12px; height: 12px; box-shadow: 0 0 0 3px rgba(45,74,62,0.08); }
+
+  button:focus-visible, .activity-select:focus-visible, .weekend-input:focus-visible {
+    outline: 3px solid rgba(180,101,42,0.55);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .day-card:hover, .btn-generate:hover, .star-btn:hover { transform: none; }
+  }
+  @media (hover: none) {
+    .day-card:hover { transform: none; }
+  }
+
+  /* Mobil: fotka nesmí tlačit nadpis, tlačítko na celou šířku */
+  @media (max-width: 640px) {
+    .header-inner { padding: 28px 20px 0; gap: 16px; }
+    .header-text { padding-bottom: 24px; min-width: 0; }
+    .header-eyebrow { font-size: 10.5px; letter-spacing: 1.8px; line-height: 1.5; }
+    .header-title { font-size: clamp(1.9rem, 9vw, 2.4rem); }
+    .header-subtitle { font-size: 14px; line-height: 1.5; }
+    .header-dog { width: 112px; }
+    .header-dog img { width: 112px; height: 148px; border-radius: 16px 16px 0 0; }
+    .header-wave { height: 26px; }
+    .main { padding: 20px 14px 56px; }
+    .gen-row { padding: 16px; margin-bottom: 28px; }
+    .btn-generate { width: 100%; justify-content: center; }
+    .gen-hint { width: 100%; text-align: center; }
+    .section-label { font-size: 1.3rem; }
+    .day-card, .weekend-card { padding: 18px 18px 15px; }
+  }
+  @media (max-width: 400px) {
+    .header-dog { width: 96px; }
+    .header-dog img { width: 96px; height: 128px; }
+    .header-inner { gap: 13px; padding-left: 16px; padding-right: 16px; }
+    .legend { padding: 16px 18px; }
+  }
+
 </style>
 </head>
 <body>
